@@ -1,0 +1,8 @@
+# Overlay for the EXISTING compose.yaml; do not replace the main Compose file.
+# Mount locally built historical marts read-only into the Streamlit container.
+services:
+  dashboard:
+    environment:
+      SUPPLY_CHAIN_MARTS_DIR: /app/artifacts/supply_chain_marts
+    volumes:
+      - ./artifacts/supply_chain_marts:/app/artifacts/supply_chain_marts:ro
