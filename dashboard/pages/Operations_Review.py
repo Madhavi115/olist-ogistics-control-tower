@@ -1,6 +1,7 @@
 """Human review queue for investigation cases. Run via Streamlit's pages menu."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -16,7 +17,7 @@ st.set_page_config(page_title="Operations Review | Olist", page_icon="📋", lay
 st.title("📋 Operations review")
 st.caption("Research prototype: human decisions are recorded locally; no carrier or customer actions are executed.")
 
-api_url = st.text_input("FastAPI base URL", "http://127.0.0.1:8000").rstrip("/")
+api_url = st.text_input("FastAPI base URL", os.environ.get("OLIST_API_URL", "http://127.0.0.1:8000")).rstrip("/")
 
 
 def request_json(method: str, path: str, payload: dict | None = None) -> dict:

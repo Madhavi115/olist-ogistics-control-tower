@@ -330,3 +330,9 @@ app.include_router(case_router)
 from .assistant_routes import router as assistant_router  # noqa: E402
 
 app.include_router(assistant_router)
+
+
+# Local-only diagnostics; existing /health remains the model-readiness endpoint.
+from .monitoring import install_monitoring  # noqa: E402
+
+install_monitoring(app)
