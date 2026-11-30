@@ -318,3 +318,15 @@ def investigate(payload: BatchPredictionInput):
         ai_status=result["ai_status"],
         ai_analysis=result["structured_analysis"],
     )
+
+
+# Human-in-the-loop case routes; they do not alter existing prediction endpoints.
+from .case_routes import router as case_router  # noqa: E402
+
+app.include_router(case_router)
+
+
+# Read-only Phase 5 assistant (additive endpoints).
+from .assistant_routes import router as assistant_router  # noqa: E402
+
+app.include_router(assistant_router)
