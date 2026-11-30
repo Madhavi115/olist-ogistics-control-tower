@@ -1,6 +1,8 @@
 """Read-only multi-tool Olist business assistant with per-session conversation history."""
 from __future__ import annotations
 
+import os
+
 import requests
 import streamlit as st
 
@@ -9,7 +11,7 @@ st.title("💬 Business assistant")
 st.caption("Read-only LangGraph retrieval from historical Olist metrics and local case records.")
 st.info("Evidence is deterministic. Optional Qwen3 phrasing is unverified. No live carrier data or actions.")
 
-api_url = st.text_input("FastAPI base URL", "http://127.0.0.1:8000").rstrip("/")
+api_url = st.text_input("FastAPI base URL", os.environ.get("OLIST_API_URL", "http://127.0.0.1:8000")).rstrip("/")
 use_llm = st.checkbox("Use local Qwen3 to phrase the answer (optional)", value=False)
 examples = [
     "Which states have the most late deliveries, and how are delays associated with low reviews?",
